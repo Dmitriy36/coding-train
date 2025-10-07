@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fetch and Graph a CSV</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <canvas id="chart" width="800" height="350"></canvas>
+    <script>
+      async function drawChart() {
+        const data = await getData();
+        const ctx = document.getElementById("chart");
+        new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: data.Xs,
+            datasets: [
+              {
+                label: "Global AVG Temperature",
+                data: data.Ys,
+                borderWidth: 1,
+                fill: true,
+              },
+            ],
+          },
+          options: {
+            interaction: {
+              mode: "nearest",
+              intersect: false,
+            },
+            plugins: {
+              tooltip: {
+                titleFont: {
+                  size: 35,
+                },
+                bodyFont: {
+                  size: 30,
+                },
+              },
+            },
+            scales: {
+              y: {
+                ticks: {
+                  font: {
+                    size: 20,
+                  },
+                  callback: function (value, index, ticks) {
+                    return value + "°";
+                  },
+                },
+              },
+              x: {
+                ticks: {
+                  font: {
+                    size: 15,
+                  },
+                },
+              },
+            },
+          },
+        });
+      }
+      getData();
+      drawChart();
+      async function getData() {
+        const Xs = [];
+        const Ys = [];
+        const response = await fetch("tempData.csv");
+        const data = await response.text();
+
+        const table = data.split("\n").slice(1);
+        table.forEach((row) => {
+          const columns = row.split(",");
+          const year = columns[0];
+          Xs.push(year);
+          const temp = columns[1];
+          Ys.push(parseFloat(temp) + 14);
+          // console.log(year, temp);
+        });
+        return { Xs, Ys };
+      }
+    </script>
+  </body>
+</html>

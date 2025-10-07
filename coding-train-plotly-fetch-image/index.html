@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image From API</title>
+  </head>
+  <body>
+    <img src="" id="rainbow" />
+    <script>
+      console.log("preparing to fetch rainbow...");
+
+      catchRainbow()
+        .then((response) => {
+          console.log("yay done");
+        })
+        .catch((error) => {
+          console.log("error!");
+          console.error(error);
+        });
+
+      async function catchRainbow() {
+        const response = await fetch("rainbow1.jpg");
+        const blob = await response.blob();
+        document.getElementById("rainbow").src = URL.createObjectURL(blob);
+      }
+    </script>
+  </body>
+</html>
