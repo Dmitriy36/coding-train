@@ -6,23 +6,28 @@
     <title>Image From API</title>
   </head>
   <body>
-    <img src="" id="rainbow" />
+    <p>
+      Random cat image, courtesy of
+      <a href="https://thecatapi.com/" target="_blank">this</a> API
+    </p>
+    <button onclick="reload()">Refresh</button><br />
+    <img src="" id="kitty" />
     <script>
-      console.log("preparing to fetch rainbow...");
+      const targetElement = document.getElementById("kitty");
 
-      catchRainbow()
-        .then((response) => {
-          console.log("yay done");
-        })
-        .catch((error) => {
-          console.log("error!");
-          console.error(error);
-        });
+      const url = `https://api.thecatapi.com/v1/images/search`;
+      // const API_key =
+      //   "live_Q32fTXWjt1RAXrI3xCcuqvczdPvZ37abXOx6uIC50V50AjoXYrWr4uOj8icgxdIL";
 
-      async function catchRainbow() {
-        const response = await fetch("rainbow1.jpg");
-        const blob = await response.blob();
-        document.getElementById("rainbow").src = URL.createObjectURL(blob);
+      async function fetchCatPic() {
+        const response = await fetch(url);
+        const data = await response.json();
+        targetElement.src = data[0].url;
+      }
+      fetchCatPic();
+
+      function reload() {
+        window.location.reload();
       }
     </script>
   </body>
